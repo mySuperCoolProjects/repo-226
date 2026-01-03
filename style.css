@@ -1,0 +1,109 @@
+html,
+body,
+div {
+  display: grid;
+}
+
+html,
+body {
+  grid-template-columns: 100%;
+  width: 100%;
+}
+
+html {
+  height: 100%;
+}
+
+body {
+  overflow-x: hidden;
+  margin: 0;
+  perspective: 50em;
+  background: #121212;
+}
+
+.wrap {
+  grid-auto-flow: column;
+  place-self: center;
+  transform-style: preserve-3d;
+}
+
+.item {
+  --u: (1.5vmin + 0.5vmax);
+  --lim: round(up, var(--n) / 3, 1);
+  --dif: calc(var(--k) - var(--i));
+  --abs: abs(var(--dif));
+  --mov: clamp(0, var(--lim) - var(--abs), 1);
+  --amp: 5 * var(--u) * var(--mov);
+  --ang: var(--mov) * var(--dif) / var(--lim) * 180deg;
+  --rot: atan(-1 * sin(var(--ang)));
+
+  padding: 0.375rem;
+  width: calc(3 * var(--u));
+  aspect-ratio: 1 / 5;
+  translate: 0 0 calc(var(--mov) * var(--amp) * (1 + cos(var(--ang))));
+  rotate: y var(--rot);
+  scale: calc(1 / cos(var(--rot))) 1;
+  background: url(https://images.unsplash.com/photo-1521508567009-a6d821b3db22?w=1400)
+    calc(var(--i) / (var(--n) - 1) * 100%) / calc(var(--n) * 100%) content-box;
+  filter: saturate(var(--mov, 0)) brightness(calc(0.5 * (1 + var(--mov, 0))));
+  transition: 1.25s cubic-bezier(0.1, 0.7, 0, 1);
+  transition-property: translate, rotate, scale, filter;
+}
+
+@supports not (scale: abs(-2)) {
+  .item {
+    --abs: max(var(--dif), -1 * var(--dif));
+  }
+}
+
+@supports not (scale: round(up, 5/3, 1)) {
+  @property --lim {
+    syntax: '<integer>';
+    initial-value: 0;
+    inherits: false;
+  }
+
+  .item {
+    --lim: calc(var(--n) / 3 + 0.5);
+  }
+}
+
+.wrap:has([style='--i: 0']:hover) {
+  --k: 0;
+}
+.wrap:has([style='--i: 1']:hover) {
+  --k: 1;
+}
+.wrap:has([style='--i: 2']:hover) {
+  --k: 2;
+}
+.wrap:has([style='--i: 3']:hover) {
+  --k: 3;
+}
+.wrap:has([style='--i: 4']:hover) {
+  --k: 4;
+}
+.wrap:has([style='--i: 5']:hover) {
+  --k: 5;
+}
+.wrap:has([style='--i: 6']:hover) {
+  --k: 6;
+}
+.wrap:has([style='--i: 7']:hover) {
+  --k: 7;
+}
+.wrap:has([style='--i: 8']:hover) {
+  --k: 8;
+}
+.wrap:has([style='--i: 9']:hover) {
+  --k: 9;
+}
+.wrap:has([style='--i: 10']:hover) {
+  --k: 10;
+}
+.wrap:has([style='--i: 11']:hover) {
+  --k: 11;
+}
+.wrap:has([style='--i: 12']:hover) {
+  --k: 12;
+}
